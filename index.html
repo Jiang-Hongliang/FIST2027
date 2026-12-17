@@ -71,6 +71,12 @@
   .logo-light { display: var(--logo-light); }
   .logo-dark { display: var(--logo-dark); }
   .brand .sep { width: 1px; height: 26px; background: var(--rule); }
+  @media (max-width: 600px) {
+    .top .wrap { flex-direction: column; height: auto; gap: 2px; padding: 8px 8px 0; }
+    .brand img { height: 27px; }
+    .top nav { width: 100%; justify-content: space-evenly; flex-wrap: wrap; gap: 0; }
+    .top nav a { padding: 8px 1.2vw; font-size: clamp(12px, 3.4vw, 13.5px); letter-spacing: normal; }
+  }
 
   /* Hero: full-bleed dark band with Calabi–Yau wireframe */
   .hero {
@@ -151,11 +157,79 @@
   table.prog td.brk { color: var(--muted); font-style: italic; background: var(--paper-2); }
   table.prog td .who { color: var(--muted); display: block; font-size: 13px; }
 
+  /* Participants */
+  .roster-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0 24px; flex-wrap: wrap; }
+  .roster-heading p { color: var(--ink-2); font-size: 14px; margin: 0; }
+  .roster-controls {
+    display: flex; align-items: center; gap: 16px; justify-content: space-between;
+    padding: 12px 0 22px; flex-wrap: wrap;
+  }
+  .roster-query { display: flex; align-items: center; gap: 10px; width: min(100%, 370px); border: 1px solid var(--rule);
+    border-radius: 3px; background: var(--paper); color: var(--ink-2); padding: 0 12px; }
+  .roster-query:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .roster-query input { background: transparent; border: 0; color: var(--ink); font: inherit;
+    width: 100%; min-width: 0; padding: 8px 0; outline: none; }
+  .roster-query input::placeholder { color: var(--ink-2); opacity: 1; }
+  .roster-query svg { flex: none; }
+  .roster-status { font-size: 14px; color: var(--ink-2); margin: 0; }
+  .roster { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+  .roster th, .roster td { text-align: left; vertical-align: middle; border-bottom: 1px solid var(--rule); padding: 11px 0; }
+  .roster thead th { font-size: 12px; font-weight: 600; color: var(--ink-2); text-transform: uppercase;
+    letter-spacing: 0.1em; background: var(--paper-2); border-top: 1px solid var(--rule); padding: 9px 0; }
+  .roster th:first-child { width: 41%; padding-left: 12px; padding-right: 28px; }
+  .roster tbody th { font-weight: 500; color: var(--name); }
+  .roster td { font-size: 15px; color: var(--ink-2); padding-right: 12px; }
+  @media (min-width: 601px) {
+    .top .wrap { gap: 16px; }
+    .top nav a { padding-inline: 7px; }
+  }
+  @media (max-width: 720px) {
+    .roster-controls { padding: 18px 0 14px; gap: 8px; }
+    .roster-query { width: 100%; }
+    .roster thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .roster, .roster tbody, .roster tbody tr, .roster tbody th, .roster tbody td { display: block; }
+    .roster { border-top: 1px solid var(--rule); }
+    .roster tbody tr { border-bottom: 1px solid var(--rule); padding: 11px 0; }
+    .roster tbody th:first-child, .roster tbody td { padding: 0; width: 100%; border: 0; }
+    .roster tbody td { font-size: 14px; line-height: 1.45; margin-top: 2px; }
+  }
+  @media (max-width: 455px) {
+    .top nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .top nav a { justify-self: center; padding: 5px 4px; font-size: 13px; }
+    .panel { scroll-margin-top: 116px; }
+  }
+  @media print {
+    .roster-controls, .roster-status { display: none; }
+    .roster tr { break-inside: avoid; }
+  }
+
   /* Registration */
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; margin: 8px 0 24px; }
   .facts div { padding: 12px 0; border-top: 1px solid var(--rule); }
   .facts dt { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .facts dd { margin: 4px 0 0; font-size: 17px; }
+  .facts .deadline dd { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .deadline del { color: var(--ink-2); text-decoration-thickness: 2px; }
+  .deadline time, .registration-update time { white-space: nowrap; }
+  .deadline strong, .registration-update strong { color: var(--accent); font-weight: 700; }
+  .registration-update { max-width: none; font-size: 16px; padding: 16px 20px; }
+  .registration-update p { margin: 0; max-width: none; text-wrap: pretty; }
+  .registration-update p + p { margin-top: 8px; }
+  .registration-update mark {
+    background: #FFE879; color: #B5322D; font-weight: inherit;
+    padding: 0.05em 0.2em; margin-left: -0.2em; border-radius: 2px;
+  }
+  .registration-update a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 740px) {
+    .facts { grid-template-columns: minmax(154px, 1.6fr) 1fr; gap: 0 12px; margin-bottom: 16px; }
+    .facts dt { letter-spacing: 0.06em; }
+    .registration-update { padding: 14px 16px; margin-top: 16px; }
+  }
+  @media (max-width: 370px) {
+    .facts { grid-template-columns: 1fr; }
+    .facts div:last-child { display: flex; align-items: baseline; gap: 10px; }
+    .facts div:last-child dd { margin: 0; }
+  }
   .btn {
     display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 11px 22px;
     font-size: 15px; letter-spacing: 0.02em; border-radius: 3px;
@@ -210,6 +284,7 @@
       <a href="#home" data-tab="home" aria-current="page">Home</a>
       <a href="#schedule" data-tab="schedule">Schedule</a>
       <a href="#program" data-tab="program">Program</a>
+      <a href="#participants" data-tab="participants">Participants</a>
       <a href="#registration" data-tab="registration">Registration</a>
       <a href="#location" data-tab="location">Location</a>
     </nav>
@@ -363,17 +438,124 @@
     <p class="lede tbd">Abstracts will be listed below in due time.</p>
   </section>
 
+  <!-- ============ PARTICIPANTS ============ -->
+  <section id="participants" class="panel" aria-labelledby="participants-title">
+    <div class="roster-heading">
+      <h2 id="participants-title">Participants</h2>
+      <p>As of <time datetime="2026-12-17">17 December 2026</time></p>
+    </div>
+    <div class="roster-controls" hidden>
+      <label class="roster-query">
+        <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="8.2" cy="8.2" r="6.2"></circle><path d="M13 13l5 5" stroke-linecap="round"></path>
+        </svg>
+        <input type="search" aria-label="Search by name or institution" aria-controls="participant-list"
+          placeholder="Search by name or institution" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="roster-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <table id="participant-list" class="roster" aria-labelledby="participants-title">
+      <thead><tr><th scope="col">Name</th><th scope="col">Institution</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><div class="roster-name"><span>Soumya Adhikari</span></div></th><td>Sogang University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Sergio Benvenuti</span></div></th><td>INFN Trieste</td></tr>
+        <tr data-alias="QMUL"><th scope="row"><div class="roster-name"><span>Matthew Buican</span></div></th><td>Queen Mary University of London</td></tr>
+        <tr data-alias="ITP, CAS Chinese Academy of Sciences ITP-CAS Xin-yu Chen Institute of Theoretical Physics, CAS"><th scope="row"><div class="roster-name"><span>Chen Xin-yu</span></div></th><td>ITP,CAS</td></tr>
+        <tr data-alias="USTC 中国科学技术大学 University of Science and Technology of China"><th scope="row"><div class="roster-name"><span>Jiashen Chen</span></div></th><td>University of Science and Technology of China</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Shi Cheng</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Yuzhu Cheng</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="PKU 北京大学"><th scope="row"><div class="roster-name"><span>Zhengyuan Du</span></div></th><td>Peking University</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Zhihao Duan</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="USTC 中国科学技术大学 University of Science and Technology of China"><th scope="row"><div class="roster-name"><span>Federico Faedo</span></div></th><td>USTC</td></tr>
+        <tr data-alias="Gothenburg University of Gothenburg"><th scope="row"><div class="roster-name"><span>Yanbo Fang</span></div></th><td>Goteborg University</td></tr>
+        <tr data-alias="ITP, CAS Chinese Academy of Sciences ITP-CAS Institute of Theoretical Physics, CAS"><th scope="row"><div class="roster-name"><span>Zi-en Gao</span></div></th><td>Institute of Theoretical Physics, Chinese Academy of Sciences</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Xin Geng</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Jiale Gu</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="PKU 北京大学"><th scope="row"><div class="roster-name"><span>Shengyi Guan</span></div></th><td>School of Physics, Peking University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Amihay Hanany</span></div></th><td>Imperial College London</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Junho Hong</span></div></th><td>Sogang University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Haiyang Huang</span></div></th><td>Fudan University</td></tr>
+        <tr data-alias="ShanghaiTech"><th scope="row"><div class="roster-name"><span>Henan Huang</span></div></th><td>Center for Fundamental Physics, ShanghaiTech University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Junkang Huang</span></div></th><td>Fudan University</td></tr>
+        <tr data-alias="USTC 中国科学技术大学 University of Science and Technology of China"><th scope="row"><div class="roster-name"><span>Chiung Hwang</span></div></th><td>University of Science and Technology of China</td></tr>
+        <tr data-alias="UMass Amherst"><th scope="row"><div class="roster-name"><span>Patrick Jefferson</span></div></th><td>University of Massachusetts Amherst</td></tr>
+        <tr data-alias="Central South Univ."><th scope="row"><div class="roster-name"><span>Zhian Jia</span></div></th><td>Central South University, School of Physics, Institute of Quantum Physics</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Hongliang Jiang</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="IBS Center for Geometry and Physics"><th scope="row"><div class="roster-name"><span>Jiaqun Jiang</span></div></th><td>IBS-CGP</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Yun Jin</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="KIAS Korea Institute for Advanced Study"><th scope="row"><div class="roster-name"><span>Minsung Kim</span></div></th><td>KIAS</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Seok Kim</span></div></th><td>Seoul National University</td></tr>
+        <tr data-alias="UESTC"><th scope="row"><div class="roster-name"><span>Sung-Soo Kim</span></div></th><td>University of Electronic Science and Technology of China</td></tr>
+        <tr data-alias="KIAS"><th scope="row"><div class="roster-name"><span>Kimyeong Lee</span></div></th><td>Korea Institute for Advanced Study</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Yang Lei</span></div></th><td>Soochow University</td></tr>
+        <tr data-alias="University of Eastern Piedmont"><th scope="row"><div class="roster-name"><span>Alberto Lerda</span></div></th><td>Università del Piemonte Orientale</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Da Song Li</span></div></th><td>SIMIS</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Wang Liao</span></div></th><td>Fudan University</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Xudong Liao</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>George Linardopoulos</span></div></th><td>SIMIS</td></tr>
+        <tr data-alias="PKU 北京大学"><th scope="row"><div class="roster-name"><span>Ran Luo</span></div></th><td>School of Physics, Peking University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Noppadol Mekareeya</span></div></th><td>INFN Milano-Bicocca</td></tr>
+        <tr data-alias="USTC 中国科学技术大学 University of Science and Technology of China"><th scope="row"><div class="roster-name"><span>Sinan Moura Soysüren</span></div></th><td>University of Science and Technology of China</td></tr>
+        <tr data-alias="Joint Institute for Nuclear Research BLTP, JINR"><th scope="row"><div class="roster-name"><span>Nguyen Hoang Vu</span></div></th><td>BLTP/JINR</td></tr>
+        <tr data-alias="PKU 北京大学"><th scope="row"><div class="roster-name"><span>Guoen Nian</span></div></th><td>Peking University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Bo Peng</span></div></th><td>Fudan University</td></tr>
+        <tr data-alias="University of Chinese Academy of Sciences"><th scope="row"><div class="roster-name"><span>Alessia Segati</span></div></th><td>ICTP-AP, UCAS</td></tr>
+        <tr data-alias="UNIST Ulsan National Institute of Science and Technology"><th scope="row"><div class="roster-name"><span>Rak-Kyeong Seong</span></div></th><td>UNIST</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Marcus Sperling</span></div></th><td>University of Vienna</td></tr>
+        <tr data-alias="ShanghaiTech"><th scope="row"><div class="roster-name"><span>Shining Sun</span></div></th><td>ShanghaiTech University</td></tr>
+        <tr data-alias="Fudan University"><th scope="row"><div class="roster-name"><span>Bowen Tan</span></div></th><td>Fudan</td></tr>
+        <tr data-alias="UQ"><th scope="row"><div class="roster-name"><span>Gabriele Tartaglino-Mazzucchelli</span></div></th><td>The University of Queensland</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Arkady Tseytlin</span></div></th><td>Imperial College London</td></tr>
+        <tr data-alias="PKU 北京大学"><th scope="row"><div class="roster-name"><span>Yinan Wang</span></div></th><td>Peking University</td></tr>
+        <tr data-alias="YMSC, Tsinghua Yau Mathematical Sciences Center YMSC, Tsinghua University"><th scope="row"><div class="roster-name"><span>Mitchell Weaver</span></div></th><td>Tsinghua, YMSC</td></tr>
+        <tr data-alias="QMUL"><th scope="row"><div class="roster-name"><span>Congkao Wen</span></div></th><td>Queen Mary University of London</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Shang Xiang</span></div></th><td>SIMIS</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Dan Xie</span></div></th><td>Tsinghua University</td></tr>
+        <tr data-alias="Harvard Harvard University"><th scope="row"><div class="roster-name"><span>Haitian Xie</span></div></th><td>Harvard</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Yuyi Xiong</span></div></th><td>SIMIS</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Wenbin Yan</span></div></th><td>Tsinghua University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Yutaka Yoshida</span></div></th><td>Meiji Gakuin University</td></tr>
+        <tr data-alias="PKU 北京大学 Yihang Yu Yu Yihang Peking University"><th scope="row"><div class="roster-name"><span lang="zh-Hans">喻翼航</span></div></th><td lang="zh-Hans">北京大学物理学院</td></tr>
+        <tr data-alias="USTC 中国科学技术大学 University of Science and Technology of China Linglong Yu Yu Linglong"><th scope="row"><div class="roster-name"><span lang="zh-Hans">虞玲珑</span></div></th><td lang="zh-Hans">中国科学技术大学</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Zhengyuan Yue</span></div></th><td>Durham University</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Gabi Zafrir</span></div></th><td>University of Haifa</td></tr>
+        <tr data-alias="Beijing Institute of Mathematical Sciences and Applications"><th scope="row"><div class="roster-name"><span>Hao Zhang</span></div></th><td>BIMSA</td></tr>
+        <tr data-alias="Zhejiang Normal Zhejiang Normal University"><th scope="row"><div class="roster-name"><span>Ting Zhang</span></div></th><td>Zhejiang normal university</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Xinyu Zhang</span></div></th><td>Zhejiang University</td></tr>
+        <tr data-alias="UCAS"><th scope="row"><div class="roster-name"><span>Xuao Zhang</span></div></th><td>University of Chinese Academy of Sciences</td></tr>
+        <tr data-alias="ITP, CAS Chinese Academy of Sciences ITP-CAS Institute of Theoretical Physics, CAS"><th scope="row"><div class="roster-name"><span>Deliang Zhong</span></div></th><td>ITP-CAS</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Zhenghao Zhong</span></div></th><td>SIMIS</td></tr>
+        <tr><th scope="row"><div class="roster-name"><span>Dongao Zhou</span></div></th><td>Kavli IPMU</td></tr>
+        <tr data-alias="PKU 北京大学"><th scope="row"><div class="roster-name"><span>Bohao Zhuang</span></div></th><td>Peking University</td></tr>
+        <tr data-alias="Shanghai Institute for Mathematics and Interdisciplinary Sciences 上海数学与交叉学科研究院"><th scope="row"><div class="roster-name"><span>Hao Zou</span></div></th><td>SIMIS</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <!-- ============ REGISTRATION ============ -->
   <section id="registration" class="panel">
     <h2>Registration</h2>
-    <p class="lede">Participation is open, subject to capacity. Please register by the deadline so that we can plan catering and the conference dinner.</p>
+
+    <p style="text-align:center;max-width:none;margin:24px 0 20px"><a class="btn" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__61dLIhUM1RWRjJWRVJKSTZCMDhQRkhJVEg0S1pNNi4u&amp;route=shorturl" target="_blank" rel="noopener">Register here</a></p>
 
     <dl class="facts">
-      <div><dt>Deadline</dt><dd>15 December 2026</dd></div>
+      <div class="deadline">
+        <dt>Registration deadline</dt>
+        <dd>
+          <del aria-label="Previous deadline, December 15, 2026"><time datetime="2026-12-15">December 15, 2026</time></del>
+          <strong><time datetime="2027-01-01">January 1st, 2027</time></strong>
+        </dd>
+      </div>
       <div><dt>Registration fee</dt><dd>Free</dd></div>
     </dl>
 
-    <p style="text-align:center;max-width:none;margin:28px 0 8px"><a class="btn" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__61dLIhUM1RWRjJWRVJKSTZCMDhQRkhJVEg0S1pNNi4u&amp;route=shorturl" target="_blank" rel="noopener">Register here</a></p>
+    <div class="notice registration-update" role="note" aria-label="Registration update">
+      <p><strong><mark>Everyone</mark> who applied by <time datetime="2026-12-17">December 17</time> has been accepted for participation.</strong></p>
+      <p><strong>All poster presentation requests received by <time datetime="2026-12-17">December 17</time> have been accepted.</strong></p>
+      <p><strong>Please bring your poster to the 18th floor (18F). There will be no dedicated poster sessions.</strong></p>
+      <p><strong>We will post updates on this page regularly, so please check back.</strong></p>
+      <p><strong>If you’re a participant and would like to receive conference information through email, please write to <a href="mailto:FIST@simis.cn">FIST@simis.cn</a> and we’ll add you to the mailing list.</strong></p>
+    </div>
 
     <h3>What is covered</h3>
     <p><b>There is no registration fee.</b> Coffee breaks are provided. Accommodation and travel are at participants' own expense; no financial support is available.</p>
@@ -480,6 +662,44 @@
     function fromHash() { show((location.hash || '#home').slice(1)); }
     window.addEventListener('hashchange', fromHash);
     fromHash();
+  })();
+</script>
+
+<script>
+  (function () {
+    var panel = document.getElementById('participants');
+    var table = panel.querySelector('.roster');
+    var controls = panel.querySelector('.roster-controls');
+    var search = controls.querySelector('input');
+    var status = panel.querySelector('.roster-status');
+    function normalize(value) {
+      return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9\u3400-\u9fff]+/g, ' ').trim();
+    }
+    var items = Array.from(table.tBodies[0].rows, function (row) {
+      var name = row.querySelector('.roster-name span').textContent;
+      var fields = [name, row.cells[1].textContent, row.dataset.alias || ''].map(normalize);
+      return { row: row, fields: fields };
+    });
+    function update() {
+      var query = normalize(search.value);
+      var parts = query.split(' ');
+      var n = 0;
+      items.forEach(function (item) {
+        var match = item.fields.some(function (field) {
+          return parts.every(function (term) { return field.includes(term); }) ||
+            field.replace(/ /g, '').includes(query.replace(/ /g, ''));
+        });
+        if (match) n++;
+        item.row.hidden = !match;
+      });
+      table.hidden = n === 0;
+      status.textContent = !n ? 'No matches. Try another name or institution.' :
+        query ? n + (n === 1 ? ' match' : ' matches') : n + (n === 1 ? ' participant' : ' participants');
+    }
+    search.addEventListener('input', update);
+    controls.hidden = false;
+    update();
   })();
 </script>
 
